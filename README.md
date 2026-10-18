@@ -20,7 +20,11 @@ The contact form prepares a message in the visitor's email application. It never
 
 ## Hosting
 
-The Site project is recorded in `.openai/hosting.json`. It starts owner-private. The current canonical, social and sitemap origin is the private Site origin. Connecting `oguzhanocak.com` requires the domain's hosting/DNS setup, followed by replacing the canonical, Open Graph and sitemap origins and verifying the public domain.
+Production is hosted on GitHub Pages from `omaycompany/oguzhanocak.com`. The workflow in `.github/workflows/pages.yml` validates and deploys only `dist/` when website files change on `main`. There is no build step or dependency installation.
+
+The canonical, social and sitemap origin is `https://oguzhanocak.com`. GitHub Pages must have that custom domain configured in repository settings. GoDaddy DNS points the apex to GitHub Pages and `www` to `omaycompany.github.io`.
+
+The original private design preview is recorded in `.openai/hosting.json`; it is independent of the GitHub Pages production deployment.
 
 ## Visual direction
 
