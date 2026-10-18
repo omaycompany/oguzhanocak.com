@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oguzhan-ocak.ozzy233451.chatgpt.site/sitemap.xml
