@@ -55,18 +55,22 @@
         <a class="button button-dark" href="#contact" aria-label="Discuss your plans">Discuss your plans <span class="button-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-up"/></svg></span></a>
       </div>
       <div class="hero-visual">
-        <div class="portal-outline" aria-hidden="true"></div>
-        <figure class="bosphorus-window">
-          <img src="assets/bosphorus.jpg" alt="The Bosphorus Bridge connecting the two shores of Istanbul" width="1600" height="899" fetchpriority="high">
-          <figcaption><span class="caption-cross" aria-hidden="true">+</span> Two continents.<br> One connected market.</figcaption>
-        </figure>
-        <div class="connection-tag"><svg class="icon" aria-hidden="true" focusable="false"><use href="#pin"/></svg><span>On the ground.<br> <strong>On your side.</strong></span></div>
-        <span class="location-caption">ISTANBUL, TÜRKİYE <span aria-hidden="true">—</span> 41° N · 29° E</span>
+        <div class="hero-frame">
+          <div class="portal-outline" aria-hidden="true"></div>
+          <figure class="bosphorus-window">
+            <img src="assets/bosphorus.jpg" alt="The Bosphorus Bridge connecting the two shores of Istanbul" width="1600" height="899" fetchpriority="high">
+            <figcaption><span class="caption-cross" aria-hidden="true">+</span> Two continents.<br> One connected market.</figcaption>
+          </figure>
+        </div>
+        <div class="hero-coordinates">
+          <span>ISTANBUL HQ <span class="coord-dot" aria-hidden="true"></span> ANKARA BRANCH</span>
+          <span class="coord-geo">41°00′ N · 29°00′ E</span>
+        </div>
       </div>
       <div class="hero-footnote"><span>Commercial representation & business development</span><a href="#introduction">A closer look <span aria-hidden="true">↓</span></a></div>
     </section>
 
-    <section class="introduction section-pad" id="introduction" aria-labelledby="intro-heading">
+    <section class="introduction section-pad" id="introduction" aria-labelledby="intro-heading" data-reveal>
       <div class="section-label"><span class="small-line"></span> Your next market, closer.</div>
       <div class="intro-content">
         <h2 id="intro-heading">A new market starts<br> with the <em>right relationship.</em></h2>
@@ -74,7 +78,7 @@
       </div>
     </section>
 
-    <section class="expertise section-pad" id="expertise" aria-labelledby="expertise-heading">
+    <section class="expertise section-pad" id="expertise" aria-labelledby="expertise-heading" data-reveal>
       <div class="expertise-heading">
         <div class="section-label"><span class="small-line"></span> Our expertise</div>
         <h2 id="expertise-heading">One local partner.<br> <em>The support you need.</em></h2>
@@ -192,7 +196,7 @@
       </div>
     </section>
 
-    <section class="approach" id="approach" aria-labelledby="approach-heading">
+    <section class="approach" id="approach" aria-labelledby="approach-heading" data-reveal>
       <div class="approach-top"><div class="section-label"><span class="small-line"></span> How we work</div><h2 id="approach-heading">Close to your business.<br> <em>Closer to the market.</em></h2><p>A working relationship built around your priorities, with a clear role and an agreed direction from the start.</p></div>
       <ol class="steps">
         <li><div class="step-top"><span class="step-number">01 · Days 1–10</span><span class="step-line" aria-hidden="true"></span></div><h3>Understand</h3><p>We review your offer, commercial objectives, pricing parameters and target positioning in Türkiye, clarifying client inputs and where local execution adds value.</p><span class="step-result">A shared commercial brief</span></li>
@@ -206,8 +210,49 @@
       </div>
     </section>
 
-    <section class="about section-pad" id="about" aria-labelledby="about-heading">
-      <div class="about-signature"><span class="section-label"><span class="small-line"></span> Our firm</span><div class="name-composition" aria-hidden="true"><span>Oğuzhan</span><span>Ocak<span class="name-period">.</span></span></div><p>Registered commercial enterprise in Türkiye.<br> Headquartered in Istanbul, with a branch office in Ankara.</p></div>
+    <section class="about section-pad" id="about" aria-labelledby="about-heading" data-reveal>
+      <div class="about-signature">
+        <span class="section-label"><span class="small-line"></span> Our firm</span>
+        <div class="presence-card">
+          <div class="presence-head">
+            <span class="presence-brand"><svg class="brand-mark" viewBox="0 0 58 44" fill="none" aria-hidden="true"><ellipse cx="22" cy="22" rx="14" ry="19"/><ellipse cx="36" cy="22" rx="14" ry="19"/></svg><strong>Oğuzhan Ocak</strong></span>
+            <span class="presence-badge">TÜRKİYE · UTC+3</span>
+          </div>
+          <svg class="corridor-map" viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Commercial corridor connecting international markets with Istanbul Head Office and Ankara Branch Office">
+            <g stroke="#e2ebf2" stroke-width="0.75">
+              <line x1="0" y1="42" x2="420" y2="42"/>
+              <line x1="0" y1="84" x2="420" y2="84"/>
+              <line x1="0" y1="126" x2="420" y2="126"/>
+              <line x1="0" y1="168" x2="420" y2="168"/>
+              <line x1="70" y1="0" x2="70" y2="210"/>
+              <line x1="140" y1="0" x2="140" y2="210"/>
+              <line x1="210" y1="0" x2="210" y2="210"/>
+              <line x1="280" y1="0" x2="280" y2="210"/>
+              <line x1="350" y1="0" x2="350" y2="210"/>
+            </g>
+            <path d="M108 108 L138 92 L166 94 L196 86 L236 82 L286 84 L334 80 L374 96 L388 128 L372 158 L322 168 L266 164 L212 168 L156 162 L124 146 L112 126 Z" fill="#f2f6fa" stroke="#c3d2e0" stroke-width="1"/>
+            <path d="M14 54 Q88 46 165 96" stroke="#8b7355" stroke-width="1.35" stroke-dasharray="4 4"/>
+            <path d="M165 96 L286 128" stroke="#1b4678" stroke-width="1.6"/>
+            <circle cx="14" cy="54" r="3" fill="#8b7355"/>
+            <circle cx="165" cy="96" r="14" fill="#1b4678" fill-opacity="0.09" stroke="#8b7355" stroke-width="1"/>
+            <circle cx="165" cy="96" r="5" fill="#1b4678"/>
+            <circle cx="286" cy="128" r="9" fill="#1b4678" fill-opacity="0.08" stroke="#1b4678" stroke-width="1"/>
+            <circle cx="286" cy="128" r="4" fill="#1b4678"/>
+            <circle cx="136" cy="144" r="2" fill="#9fb3c5"/>
+            <circle cx="222" cy="108" r="2" fill="#9fb3c5"/>
+            <circle cx="332" cy="118" r="2" fill="#9fb3c5"/>
+            <text x="14" y="38" fill="#8b7355" font-family="Hanken, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="1.2">EUROPE / GLOBAL</text>
+            <text x="165" y="72" text-anchor="middle" fill="#11253a" font-family="Hanken, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1">ISTANBUL HQ</text>
+            <text x="286" y="152" text-anchor="middle" fill="#1b4678" font-family="Hanken, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="1">ANKARA BRANCH</text>
+            <text x="136" y="156" text-anchor="middle" fill="#6b8093" font-family="Hanken, Arial, sans-serif" font-size="7.5" letter-spacing="0.8">AEGEAN</text>
+            <text x="334" y="109" text-anchor="middle" fill="#6b8093" font-family="Hanken, Arial, sans-serif" font-size="7.5" letter-spacing="0.8">ANATOLIA</text>
+          </svg>
+          <div class="presence-offices">
+            <div><span class="presence-role">Head Office</span><strong>Maslak, Istanbul</strong><span class="presence-coord">41.11° N · 29.02° E</span></div>
+            <div><span class="presence-role">Branch Office</span><strong>Çankaya, Ankara</strong><span class="presence-coord">39.88° N · 32.75° E</span></div>
+          </div>
+        </div>
+      </div>
       <div class="about-copy"><h2 id="about-heading">Your ambition.<br> <em>Our local commitment.</em></h2><p>Oğuzhan Ocak is a commercial representation and business development firm headquartered in Istanbul with a branch office in Ankara, working with international companies entering or expanding in Türkiye.</p><p>Our role is to connect your business with the right buyers, distributors and commercial partners—and stay actively involved on the ground as those relationships develop.</p><p>Whether you need ongoing representation or support with a defined opportunity, we start by agreeing clear scope, deliverables and reporting.</p>
         <dl class="firm-details">
           <div><dt>Registered name</dt><dd>Oğuzhan Ocak</dd></div>
@@ -217,7 +262,7 @@
         <a class="text-link" href="#contact">Let’s get to know your business <svg class="icon" aria-hidden="true" focusable="false"><use href="#arrow-up"/></svg></a></div>
     </section>
 
-    <section class="questions section-pad" aria-labelledby="questions-heading">
+    <section class="questions section-pad" aria-labelledby="questions-heading" data-reveal>
       <div><div class="section-label"><span class="small-line"></span> Before we begin</div><h2 id="questions-heading">A few things<br> <em>you may be wondering.</em></h2></div>
       <div class="faq-list">
         <details><summary>Can we work together before entering Türkiye?<span class="expand-icon" aria-hidden="true"></span></summary><p>Yes. Market entry support can begin while you are evaluating the opportunity. We can help clarify your target customers, explore routes to market and identify potential commercial partners.</p></details>
@@ -230,7 +275,7 @@
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <section class="contact" id="contact" aria-labelledby="contact-heading" data-reveal>
       <div class="contact-copy"><div class="section-label"><span class="small-line"></span> Start a conversation</div><h2 id="contact-heading">Let’s talk<br> <em>Türkiye.</em></h2><p>Tell us about your business and what you have in mind. We’ll start with a conversation about the right next step.</p>
         <ul class="contact-assurances">
           <li><strong>Response time:</strong> We respond to all enquiries within one business day.</li>
@@ -240,7 +285,7 @@
         <div class="office-list">
           <div class="office-item"><h3>Istanbul — Head Office</h3><p>Eclipse Business Plaza, C Block, No: 22<br>Maslak, Sarıyer, Istanbul, Türkiye</p></div>
           <div class="office-item"><h3>Ankara — Branch Office</h3><p>Üniversiteler Mah., 1597. Cad. No: 3, Suite 127<br>Çankaya, Ankara, Türkiye</p></div>
-          <div class="office-item"><h3>Corporate Registration</h3><p>Oğuzhan Ocak · Doğanbey Tax Office · Tax ID: 633 066 4370</p></div>
+          <div class="office-item office-reg"><h3>Corporate Registration</h3><p>Oğuzhan Ocak · Doğanbey Tax Office · Tax ID: 633 066 4370</p></div>
         </div>
       </div>
       <form class="contact-form" id="contact-form" aria-label="Introduce your business">
