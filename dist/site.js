@@ -1,15 +1,70 @@
 (() => {
   'use strict';
 
-  // Set this to the verified enquiry mailbox before connecting the contact form.
-  const contactEmail = '';
+  const contactEmail = 'info@oguzhanocak.com';
+  // Paste the deployed Cloudflare Worker endpoint here once live, e.g.:
+  // 'https://contact.oguzhanocak.com/api/contact'
+  // or 'https://oguzhanocak-contact.<subdomain>.workers.dev/api/contact'
+  const contactEndpoint = 'https://oguzhanocak-contact.omaycompany.workers.dev/api/contact';
+
+  const formLoadedAt = Date.now();
   const menuToggle = document.querySelector('.menu-toggle');
   const mobileNav = document.querySelector('#mobile-nav');
   const form = document.querySelector('#contact-form');
+  const submitButton = form.querySelector('[type="submit"]');
+  const submitLabel = submitButton.querySelector('.button-label') || submitButton;
+  const contactNote = document.querySelector('#contact-note');
   const status = document.querySelector('#form-status');
   const privacyDialog = document.querySelector('#privacy-dialog');
-  form.querySelector('[type="submit"]').disabled = !contactEmail;
-  if (!contactEmail) document.querySelector('#contact-note').textContent = 'Enquiries will open soon.';
+
+  const configureFormMode = () => {
+    const canSubmit = Boolean(contactEndpoint || contactEmail);
+    submitButton.disabled = !canSubmit;
+
+    if (contactEndpoint) {
+      contactNote.textContent = `Delivered directly to ${contactEmail}.`;
+      submitLabel.textContent = 'Send enquiry';
+      submitButton.setAttribute('aria-label', 'Send enquiry');
+    } else if (contactEmail) {
+      contactNote.textContent = `Opens a draft to ${contactEmail} in your email app.`;
+      submitLabel.textContent = 'Prepare enquiry';
+      submitButton.setAttribute('aria-label', 'Prepare enquiry');
+    } else {
+      contactNote.textContent = 'Enquiries will open soon.';
+    }
+  };
+
+  configureFormMode();
+
+  const buildMailtoUrl = payload => {
+    const subject = `Türkiye enquiry: ${payload.interest} — ${payload.company}`;
+    const body = [
+      'Hello Oğuzhan Ocak team,', '',
+      payload.message, '',
+      `Area of interest: ${payload.interest}`,
+      `Name: ${payload.name}`,
+      `Company: ${payload.company}`,
+      `Email: ${payload.email}`,
+    ].join('\n');
+    return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const setStatus = (text, state = '') => {
+    status.textContent = text;
+    if (state) status.dataset.state = state;
+    else delete status.dataset.state;
+  };
+
+  const setErrorWithEmailFallback = message => {
+    status.textContent = '';
+    status.dataset.state = 'error';
+    status.append(document.createTextNode(`${message} `));
+    const link = document.createElement('a');
+    link.href = `mailto:${contactEmail}`;
+    link.textContent = contactEmail;
+    status.append(link);
+    status.append(document.createTextNode('.'));
+  };
 
   const closeMenu = (restoreFocus = false) => {
     menuToggle.setAttribute('aria-expanded', 'false');
@@ -66,7 +121,7 @@
       const input = [...form.querySelectorAll('input[name="interest"]')]
         .find(option => option.value === link.dataset.service);
       if (input) input.checked = true;
-      status.textContent = '';
+      setStatus('');
     });
   });
 
@@ -80,25 +135,66 @@
     });
   });
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    if (!contactEmail) {
-      status.textContent = 'The contact service is being set up. Please try again soon.';
+
+    const data = new FormData(form);
+    const payload = {
+      interest: String(data.get('interest') || '').trim(),
+      name: String(data.get('name') || '').trim(),
+      company: String(data.get('company') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      message: String(data.get('message') || '').trim(),
+      website: String(data.get('website') || '').trim(),
+      startedAt: formLoadedAt,
+    };
+
+    if (contactEndpoint) {
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-busy', 'true');
+      setStatus('Sending your enquiry…');
+
+      try {
+        const response = await fetch(contactEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        let result = null;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+
+        if (response.ok && result?.ok) {
+          setStatus(`Thank you — your enquiry has been sent to our team at ${contactEmail}.`, 'success');
+          form.reset();
+        } else {
+          const reason = result?.error || 'Unable to send your enquiry right now.';
+          setErrorWithEmailFallback(`${reason} You can also email us directly at`);
+        }
+      } catch {
+        setErrorWithEmailFallback('We could not reach the enquiry service right now. Please email us directly at');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.removeAttribute('aria-busy');
+      }
       return;
     }
-    const data = new FormData(form);
-    const subject = `Türkiye enquiry: ${data.get('interest')} — ${data.get('company').trim()}`;
-    const body = [
-      'Hello Oğuzhan,', '',
-      data.get('message').trim(), '',
-      `Area of interest: ${data.get('interest')}`,
-      `Name: ${data.get('name').trim()}`,
-      `Company: ${data.get('company').trim()}`,
-      `Email: ${data.get('email').trim()}`,
-    ].join('\n');
-    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = 'Your introduction is ready in your email app. Review it and send it when you’re ready.';
+
+    if (!contactEmail) {
+      setStatus('The contact service is being set up. Please try again soon.');
+      return;
+    }
+
+    window.location.href = buildMailtoUrl(payload);
+    setStatus(`Your enquiry draft is ready in your email app. You can also write directly to ${contactEmail}.`, 'success');
   });
 
   document.querySelector('[data-open-privacy]').addEventListener('click', () => privacyDialog.showModal());

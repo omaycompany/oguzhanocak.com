@@ -1,0 +1,18 @@
+name = "oguzhanocak-contact"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[send_email]]
+name = "EMAIL"
+
+[vars]
+ALLOWED_ORIGINS = "https://oguzhanocak.com,https://www.oguzhanocak.com"
+TO_EMAIL = "info@oguzhanocak.com"
+FROM_EMAIL = "website@oguzhanocak.com"
+FROM_NAME = "Oğuzhan Ocak Website"

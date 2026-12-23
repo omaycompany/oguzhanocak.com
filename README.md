@@ -16,7 +16,34 @@ npm run check
 
 ## Contact
 
-The contact form prepares a message in the visitor's email application. It never claims an email was sent. The verified recipient is configured in `dist/site.js`. Do not use an unverified or invented mailbox. A recipient is still required before this flow is operational.
+The site uses `info@oguzhanocak.com` as the company enquiry address and includes a Cloudflare Worker backend in `worker/` powered by native **Cloudflare Email Service** (`[[send_email]]` binding `EMAIL`).
+
+### 1. Onboard `oguzhanocak.com` to Cloudflare
+
+1. Add `oguzhanocak.com` as a zone in the Cloudflare dashboard (Free plan).
+2. Update the nameservers at GoDaddy to the two Cloudflare nameservers while keeping the four GitHub Pages apex `A` records (`185.199.108.153`–`111.153`) and the `www` `CNAME` (`omaycompany.github.io`).
+
+### 2. Enable Cloudflare Email Sending and Email Routing
+
+```sh
+npx wrangler email sending enable oguzhanocak.com
+npx wrangler email routing enable oguzhanocak.com
+npx wrangler email routing addresses create <destination-inbox@example.com>
+```
+
+Verify the destination inbox email link, then route `info@oguzhanocak.com` to that verified destination address in Cloudflare Email Routing.
+
+### 3. Deploy the Worker and connect it to the site
+
+```sh
+cd worker
+npx wrangler deploy
+```
+
+- Set `contactEndpoint` in `dist/site.js` to `https://oguzhanocak-contact.omaycompany.workers.dev/api/contact`.
+- Run Worker unit tests locally with `npm test` inside `worker/`.
+
+While `contactEndpoint` is empty, the form automatically falls back to preparing a `mailto:info@oguzhanocak.com` draft in the visitor's email app instead of showing a disabled button.
 
 ## Hosting
 
