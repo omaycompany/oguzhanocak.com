@@ -208,6 +208,7 @@ details[open] .service-body,.faq-list details[open]>p{animation:panel-open .28s 
 .office-item h3{font-size:11px;text-transform:uppercase;letter-spacing:.13em;font-weight:600;color:var(--blue);margin:0 0 6px}
 .office-item p{font-size:13.5px;line-height:1.65;color:var(--muted)}
 .office-reg{grid-column:1/-1;padding-top:14px;border-top:1px solid var(--line)}
+.nowrap{white-space:nowrap}
 .form-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .contact-form{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:clamp(24px,3vw,40px);box-shadow:0 14px 40px rgb(17 37 58 / 4.5%);min-width:0}
 .contact-form fieldset{border:0;padding:0;margin:0 0 28px;min-width:0}
@@ -251,7 +252,7 @@ details[open] .service-body,.faq-list details[open]>p{animation:panel-open .28s 
 .privacy-dialog>p{font-size:14px;line-height:1.78;margin-bottom:14px}
 .privacy-dialog .privacy-updated{font-size:12px;margin-top:22px;margin-bottom:0}
 
-html.reveal-ready [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+html.reveal-ready [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .42s var(--ease),transform .42s var(--ease)}
 html.reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
 
 @media(min-width:801px){
