@@ -71,22 +71,14 @@ p{color:var(--muted)}
 .header-contact .icon{width:17px;height:17px}
 .menu-toggle,.mobile-nav{display:none}
 
-.hero{background:var(--mist);position:relative;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;padding:clamp(22px,2.8vw,38px) var(--gutter) 0;column-gap:4vw;overflow:hidden}
-.hero-copy{position:relative;z-index:3;padding-top:6px;padding-bottom:44px}
-.hero .eyebrow{margin-bottom:22px}
-.hero .eyebrow .small-line{background:var(--bronze)}
+.hero{background:var(--mist);position:relative;display:grid;grid-template-columns:1.12fr 1fr;align-items:center;padding:clamp(32px,4vw,56px) var(--gutter) clamp(48px,5vw,72px);column-gap:4vw;overflow:hidden}
+.hero-copy{position:relative;z-index:3;padding:0}
 .hero h1{font-size:clamp(44px,5vw,76px);line-height:1.03;letter-spacing:-.052em;white-space:nowrap;color:var(--ink)}
 .hero h1 em{display:block;font-family:var(--serif);font-weight:400;font-size:1.38em;letter-spacing:-.048em;line-height:.98;margin-top:8px;margin-left:-3px;color:var(--blue)}
 .hero-description{font-size:15.5px;line-height:1.75;max-width:420px;margin:22px 0 24px}
-.hero-visual{position:relative;width:100%;margin-bottom:24px;padding:0}
+.hero-visual{position:relative;width:100%;margin:0;padding:0}
 .bosphorus-window{position:relative;width:100%;aspect-ratio:16/10.5;overflow:hidden;border-radius:6px;border:1px solid rgb(17 37 58 / 12%);background:var(--deep);box-shadow:0 18px 44px rgb(17 37 58 / 8%)}
 .bosphorus-window img{width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.92) contrast(1.03);transform:scale(1.02);animation:photo-arrive 1.2s var(--ease) both}
-.hero-coordinates{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:12px 2px 0;border-top:1px solid var(--line);font-size:11px;letter-spacing:.12em;font-weight:600;color:var(--muted)}
-.coord-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--bronze);vertical-align:middle;margin:0 8px}
-.coord-geo{white-space:nowrap}
-.hero-footnote{grid-column:1/-1;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:12px;letter-spacing:.03em;color:var(--muted)}
-.hero-footnote a{display:flex;align-items:center;gap:16px;color:var(--ink);font-weight:500}
-.hero-footnote a span{font-size:18px;line-height:1;color:var(--blue)}
 @keyframes photo-arrive{from{transform:scale(1.08);opacity:.72}to{transform:scale(1.02);opacity:1}}
 @keyframes panel-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 
@@ -154,7 +146,6 @@ details[open] .service-body,.faq-list details[open]>p{animation:panel-open .28s 
 .presence-brand{display:inline-flex;align-items:center;gap:10px;color:var(--blue)}
 .presence-brand .brand-mark{width:28px;height:28px}
 .presence-brand strong{font-size:17px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
-.presence-badge{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--mist);padding:5px 10px;border-radius:3px;white-space:nowrap}
 .presence-offices{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--line)}
 .presence-office{padding:18px 0;border-bottom:1px solid var(--line)}
 .presence-office:last-child{border-bottom:0;padding-bottom:0}
@@ -257,7 +248,6 @@ html.reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
   .desktop-nav{gap:24px;margin-right:3vw}
   .hero{grid-template-columns:1.1fr 1fr;column-gap:3.5vw}
   .hero h1{font-size:5.2vw}
-  .hero-copy{padding-bottom:36px}
   .hero-description{max-width:360px;font-size:14.5px}
   .introduction{grid-template-columns:.75fr 2fr;gap:30px}
   .intro-bottom{gap:24px}
@@ -281,10 +271,8 @@ html.reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
   .brand-mark{width:28px;height:28px}
   .desktop-nav{gap:18px;margin-right:0;font-size:12.5px}
   .header-contact{gap:12px;font-size:12.5px}
-  .hero{padding-top:26px}
+  .hero{padding-top:26px;padding-bottom:44px}
   .hero h1{font-size:5.6vw}
-  .hero-coordinates{flex-direction:column;align-items:flex-start;gap:4px;font-size:11px}
-  .hero-copy{padding-bottom:32px}
   .hero .button{min-height:52px;gap:22px;font-size:13px}
   .section-pad{padding-top:76px;padding-bottom:76px}
   .introduction{grid-template-columns:1fr;gap:22px}
@@ -322,18 +310,14 @@ html.reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
   .mobile-nav:not([hidden]){display:flex;position:absolute;top:100%;left:0;right:0;min-height:calc(100dvh - 68px);background:var(--mist);flex-direction:column;padding:30px var(--gutter) 70px;z-index:35;border-top:1px solid var(--line)}
   .mobile-nav a{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font-size:26px;padding:20px 0;letter-spacing:-.03em}
   .mobile-nav a span{font-size:20px;color:var(--bronze)}
-  .hero{display:block;padding-top:28px}
+  .hero{display:block;padding-top:28px;padding-bottom:36px}
   .hero-copy{padding:0}
-  .hero .eyebrow{margin-bottom:20px}
   .hero h1{font-size:clamp(38px,10.2vw,60px);white-space:normal}
   .hero h1 em{font-size:1.45em;margin:6px 0 0 -2px}
   .hero-description{font-size:14.5px;max-width:none;margin:20px 0 22px}
   .desktop-break{display:none}
-  .hero-visual{margin:32px 0 28px;padding:0;max-width:none}
+  .hero-visual{margin:32px 0 0;padding:0;max-width:none}
   .bosphorus-window{aspect-ratio:16/10}
-  .hero-coordinates{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;margin-top:12px}
-  .hero-footnote{font-size:11.5px;gap:16px;padding:16px 0}
-  .hero-footnote>span{max-width:210px}
   .section-pad{padding:64px var(--gutter)}
   .intro-bottom{display:block;margin-top:22px}
   .intro-bottom .text-link{margin-top:18px}
@@ -370,7 +354,6 @@ html.reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
 }
 @media(max-width:360px){
   :root{--gutter:18px}
-  .hero-coordinates{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -380,7 +363,7 @@ html.reveal-ready [data-reveal].is-visible{opacity:1;transform:none}
 }
 @media print{
   .site-header{position:static;background:none;border:0}
-  .menu-toggle,.desktop-nav,.header-contact,.contact-form,.privacy-dialog,.hero-footnote,.footer-links{display:none!important}
+  .menu-toggle,.desktop-nav,.header-contact,.contact-form,.privacy-dialog,.footer-links{display:none!important}
   html.reveal-ready [data-reveal]{opacity:1;transform:none}
   .hero{display:block}
   .hero-visual{max-width:280px;float:right}
